@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ShieldGrade",
+  "version": "0.1",
+  "description": "Rates basic site security and adds simple privacy controls.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "webRequest",
+    "webNavigation",
+    "browsingData",
+    "privacy",
+    "alarms" 
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ShieldGrade"
+  }
+}

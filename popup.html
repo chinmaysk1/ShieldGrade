@@ -1,0 +1,252 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>ShieldGrade</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        width: 360px;
+        background: #1a2332;
+        color: #1a1a2e;
+      }
+      
+      .container {
+        background: white;
+        border-radius: 0 0 12px 12px;
+      }
+      
+      .header {
+        background: #1a2332;
+        padding: 20px;
+        border-radius: 0;
+        color: white;
+      }
+      
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+      }
+      
+      .site {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      
+      .site::before {
+        content: '🔒';
+        font-size: 14px;
+      }
+      
+      .content {
+        padding: 20px;
+      }
+      
+      #gradeContainer {
+        background: #2563eb;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      
+      .grade {
+        font-size: 56px;
+        font-weight: 900;
+        margin: 0;
+        color: white;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        line-height: 1;
+      }
+      
+      #scoreText {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.95);
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      
+      .reasons {
+        font-size: 13px;
+        margin: 12px 0 0 0;
+        padding-left: 20px;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.6;
+      }
+      
+      .reasons li {
+        margin: 4px 0;
+      }
+      
+      #noDataMsg {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        display: none;
+      }
+      
+      .section-title {
+        font-weight: 700;
+        font-size: 14px;
+        margin: 20px 0 12px 0;
+        color: #1a1a2e;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .section-title::before {
+        content: '';
+        width: 3px;
+        height: 14px;
+        background: #2563eb;
+        border-radius: 2px;
+      }
+      
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      
+      .row:last-of-type {
+        border-bottom: none;
+      }
+      
+      .row label, .row > span {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+      }
+      
+      /* Custom Toggle Switch */
+      input[type="checkbox"] {
+        appearance: none;
+        width: 44px;
+        height: 24px;
+        background: #b3b3b3;
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
+      }
+      
+      input[type="checkbox"]:checked {
+        background: #2563eb;
+      }
+      
+      input[type="checkbox"]::before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        top: 2px;
+        left: 2px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      
+      input[type="checkbox"]:checked::before {
+        left: 22px;
+      }
+      
+      button {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(30, 60, 114, 0.4);
+      }
+      
+      button:hover {
+        box-shadow: 0 4px 12px rgba(30, 60, 114, 0.5);
+      }
+      
+      button:active {
+        transform: translateY(0);
+      }
+      
+      .status {
+        font-size: 12px;
+        color: #666;
+        margin-top: 12px;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>ShieldGrade</h1>
+      <div class="site" id="site">Loading...</div>
+    </div>
+    
+    <div class="container">
+      <div class="content">
+        <div id="gradeContainer">
+          <div class="grade" id="grade">–</div>
+          <div id="scoreText"></div>
+          <ul class="reasons" id="reasons" style="list-style: none;" ></ul>
+          <div id="noDataMsg">
+            No analysis yet for this site. Try refreshing the page.
+          </div>
+        </div>
+        
+        <div class="section-title">Privacy Settings</div>
+        
+        <div class="row">
+          <label for="dntToggle">Send Do-Not-Track</label>
+          <input type="checkbox" id="dntToggle" />
+        </div>
+        
+        <div class="row">
+          <label for="whitelistToggle">Trust this site</label>
+          <input type="checkbox" id="whitelistToggle" />
+        </div>
+        
+        <div class="row">
+          <label for="autoCleanToggle">Auto-clean daily</label>
+          <input type="checkbox" id="autoCleanToggle" />
+        </div>
+        
+        <div class="row">
+          <span>Site data</span>
+          <button id="cleanBtn">Clean Now</button>
+        </div>
+        
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    
+    <script src="popup.js"></script>
+  </body>
+</html>
